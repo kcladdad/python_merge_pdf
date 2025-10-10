@@ -1,0 +1,39 @@
+name: Mergering Multiple PDF Files
+
+on:
+ push: 
+    branches: ['main']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v3
+      - name: install python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+      - name: install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pdfmerge
+
+      - name: Syntax check using compileall
+        run: python -m compileall .
+      
+      - name: Fail if syntax errors exist
+        run: |
+          if ! python -m compileall .; then
+            echo "Syntax errors found!"
+            exit 1
+          fi
+
+      - name: test cases
+        run:  python -m unittest discover
+
+      - name: done successfully
+        run: echo "done successfully"
+      
+     
