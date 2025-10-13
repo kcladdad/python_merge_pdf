@@ -1,23 +1,27 @@
 from pypdf import PdfWriter
 
-def merge_pdfs():
+def merge_pdfs(pdf_list, output_file):
+    if not pdf_list:
+        print("No PDF files provided to merge.")
+        return False
+
     merger = PdfWriter()
-    
-    n = int(input("How many pdf you want to merge :"))
-    pdfs = []
-
-    for i in range (0,n):
-        
-        pdf_name=input(f"Enter your pdf file name here {i+1}: ")
-        pdfs.append(pdf_name)
-        
-    for pdf in pdfs:
-        merger.append(pdf)
-
-    merger.write("merged-pdf.pdf")
-    merger.close()
-
-    return True
+    try:
+        for pdf in pdf_list:
+            merger.append(pdf)
+        merger.write(output_file)
+        merger.close()
+        print(f"Merged PDF saved as: {output_file}")
+        return True
+    except Exception as e:
+        print(f"Error during merging: {e}")
+        return False
 
 if __name__ == "__main__":
-    merge_pdfs()
+    try:
+        n = int(input("How many PDFs do you want to merge? "))
+        pdfs = [input(f"Enter the name of PDF file {i+1}: ") for i in range(n)]
+        output = input("Enter the output file name (e.g., merged.pdf): ")
+        merge_pdfs(pdfs, output)
+    except ValueError:
+        print("Please enter a valid number.")

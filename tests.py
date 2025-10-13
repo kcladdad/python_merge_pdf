@@ -1,5 +1,5 @@
 import unittest
-from mergePdf import merge_pdfs
+from main import merge_pdfs
 
 class TestMergePdfs(unittest.TestCase):
 
@@ -22,3 +22,6 @@ class TestMergePdfs(unittest.TestCase):
         result = merge_pdfs([pdf1], output)
         self.assertTrue(result)
         # Additional checks can be added to verify the content of the merged PDF
+
+if __name__ == '__main__':
+    unittest.main()
